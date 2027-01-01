@@ -41,12 +41,15 @@ for (const { project, domain, directory } of sites) {
     const html = await read(base)
     closed(html)
     const original = fs.readFileSync(local + 'index.html', 'utf8')
+    if (original.includes('cybcyb666@qq.com')) {
+      assert.ok(html.includes('cybcyb666@qq.com') && !html.includes('__cf_email__'), 'contact')
+    }
     const extract = (t) => t.match(/<script data-Web2="[^"]+">([\s\S]*?)<\/script>/)?.[1]
     assert.ok(extract(html), 'missing workbench')
     assert.equal(sha(clean(extract(html))), sha(clean(extract(original))))
     const files = [
       'sw.js',
-      ...new Set(original.match(/(?:engine|python)-[a-f0-9]{12}\.(?:js|json)/g) || []),
+      ...new Set(original.match(/(?:engine|python)-[a-f0-9]{12}\.(?:json|js)\b/g) || []),
     ]
     for (const name of files) {
       const body = await read(base + name)
@@ -55,8 +58,10 @@ for (const { project, domain, directory } of sites) {
     const legacy = await get('https://' + project + '.pages.dev/?lang=en')
     assert.ok([301, 302, 307, 308].includes(legacy.status), 'legacy ' + legacy.status)
     assert.equal(legacy.headers.get('location'), base + '?lang=en')
+    const normalized = (text) => clean(text).replace(/<!--\/?email_off-->/g, '')
+    assert.equal(sha(normalized(html)), sha(normalized(original)), 'HTML mismatch')
     return (
-      (clean(html) === clean(original) ? 'HTML identical' : 'matched workbench') +
+      'HTML verified' +
       ', ' +
       files.join(' + ') +
       ', redirect ' +
@@ -94,10 +99,29 @@ if (!selected.length || selected.includes('aux')) {
       assert.equal(range.status, 206)
       assert.equal((await range.arrayBuffer()).byteLength, 16)
       if (!full) return 'HEAD + range'
-      const r = await get(url)
-      assert.equal(r.status, 200)
       const hash = createHash('sha256')
-      for await (const chunk of r.body) hash.update(chunk)
+      const size = 4 * 1024 * 1024
+      async function part(start) {
+        const end = Math.min(start + size, a.bytes) - 1
+        for (let retry = 0; ; retry++) {
+          try {
+            const r = await get(url, { headers: { Range: 'bytes=' + start + '-' + end } })
+            assert.equal(r.status, 206)
+            assert.equal(r.headers.get('content-range'), 'bytes ' + start + '-' + end + '/' + a.bytes)
+            const data = Buffer.from(await r.arrayBuffer())
+            assert.equal(data.length, end - start + 1)
+            return data
+          } catch (e) {
+            if (retry >= 2) throw e
+          }
+        }
+      }
+      for (let i = 0; i < a.bytes; i += 4 * size) {
+        const batch = []
+        for (let j = i; j < a.bytes && j < i + 4 * size; j += size) batch.push(part(j))
+        for (const data of await Promise.all(batch)) hash.update(data)
+        console.log(a.id, Math.min(i + 4 * size, a.bytes), '/', a.bytes)
+      }
       const digest = hash.digest('hex')
       assert.equal(digest, a.sha256.toLowerCase())
       return digest

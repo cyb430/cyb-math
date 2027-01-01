@@ -182,7 +182,12 @@ for (const { directory: d } of sites) {
   fs.mkdirSync(dst, { recursive: true })
   for (const f of fs.readdirSync(dir, { withFileTypes: true }))
     if (f.isFile() && f.name !== 'index.html') fs.copyFileSync(dir + '/' + f.name, dst + '/' + f.name)
-  let web = inject(true)
+  // The standalone pages do not allow Cloudflare's email decoder to run.
+  // Keep only the public support address readable, including from the offline cache.
+  let web = inject(true).replace(
+    /<a href="mailto:cybcyb666@qq\.com">cybcyb666@qq\.com<\/a>|cybcyb666@qq\.com/g,
+    '<!--email_off-->$&<!--/email_off-->',
+  )
   if (pack) write(dst + '/engine-' + digest(engine) + '.js', engine)
   if (id === 'tools-pro') {
     const payload = {}

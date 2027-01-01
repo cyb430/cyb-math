@@ -96,7 +96,7 @@ for (const { directory, domain } of sites) {
       expected = read(root + 'index.html')
     assert.doesNotMatch(html, /data-fqcc-volunteer|加入志愿计算|href=["'][^"']*volunteer/i)
     assert.ok(html.includes('data-Web2="' + id + '"'))
-    for (const f of expected.match(/(?:python|engine)-[0-9a-f]{12}\.(?:js|json)/g) || [])
+    for (const f of expected.match(/(?:python|engine)-[0-9a-f]{12}\.(?:json|js)\b/g) || [])
       assert.ok(html.includes(f), f)
     await page.locator('#v-launch').waitFor()
     if (!live) await page.evaluate(() => navigator.serviceWorker.register('./sw.js').then(() => true))
@@ -122,7 +122,7 @@ for (const { directory, domain } of sites) {
         await page.waitForFunction(
           () => document.querySelector('.term-out')?.innerText.includes('5050'),
           null,
-          { timeout: 45000 },
+          { timeout: live ? 180000 : 45000 },
         )
       }
       await python()
@@ -185,7 +185,7 @@ for (const { directory, domain } of sites) {
       await page.waitForFunction(
         () => document.querySelector('.term-out')?.innerText.includes('1728'),
         null,
-        { timeout: 45000 },
+        { timeout: live ? 180000 : 45000 },
       )
       pass('offline Python 1728')
     }
