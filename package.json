@@ -4,6 +4,10 @@
   "private": true,
   "description": "CYB Math quality gates and release automation",
   "scripts": {
+    "web2:build": "node scripts/web2/build.mjs",
+    "test:web2": "node scripts/web2/test-math.mjs",
+    "test:web2:ui": "node scripts/web2/test-ui.mjs",
+    "test:web2:package": "node scripts/web2/test-package.mjs",
     "test": "npm run release:verify && npm run test:math",
     "test:math": "npm --prefix work/cyb-math-exe-offline run test:math",
     "test:ux": "node scripts/ux/test.mjs",
@@ -19,8 +23,16 @@
   },
   "devDependencies": {
     "esbuild": "0.25.12",
+    "fraction.js": "^5.3.4",
+    "katex": "^0.19.8",
+    "lucide": "^1.98.0",
+    "mathjs": "^15.3.0",
     "ml-matrix": "6.12.1",
+    "nerdamer": "^1.1.13",
+    "opencc-js": "^1.0.5",
     "playwright": "^1.63.0",
-    "pngjs": "7.0.0"
+    "pngjs": "7.0.0",
+    "prettier": "^3.7.4",
+    "three": "^0.180.0"
   }
 }

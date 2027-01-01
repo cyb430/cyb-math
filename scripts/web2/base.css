@@ -1,0 +1,587 @@
+html[data-cyb-site] {
+  --v-ink: #1c343c;
+  --v-paper: #fff;
+  --v-line: #dae4e5;
+  --v-wash: #f4f7f8;
+  --v-accent: #096b61;
+  --v-muted: #546976;
+  --v-tint: #e6f4ee;
+}
+html[data-theme='dark'] {
+  --v-ink: #eef4f3;
+  --v-paper: #202627;
+  --v-line: #3e4a4b;
+  --v-wash: #181d1e;
+  --v-accent: #83dcc6;
+  --v-muted: #bfcece;
+  --v-tint: #1e403a;
+}
+html[data-cyb-site] body {
+  --accent: var(--v-accent);
+  --accent-dark: #08584d;
+  --accent-light: #1a8572;
+  --primary: #136b60;
+  --card-border: var(--v-line);
+  --toolbar-bg: var(--v-paper);
+  letter-spacing: 0;
+}
+html #cyb-suite-bar,
+html .topbar-inner {
+  background: var(--v-paper);
+  color: var(--v-ink);
+  border-color: var(--v-line);
+  box-shadow: none;
+  gap: 8px;
+  min-width: 0;
+}
+html #cyb-suite-bar :is(.cyb-suite-mark, .suite-mark),
+html .brand-mark {
+  background: #116d63;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+}
+html #cyb-suite-bar :is(.cyb-suite-brand-text, .suite-brand-text),
+html .brand-text {
+  letter-spacing: 0;
+}
+html #cyb-suite-bar :is(.icon-btn, .cyb-suite-btn) {
+  border-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+html #cyb-suite-bar :is(.cyb-suite-current, .suite-current) {
+  color: var(--v-muted);
+}
+html #cyb-suite-bar select,
+html #cyb-language-switcher select {
+  border-radius: 6px;
+  background: var(--v-paper);
+  color: var(--v-ink);
+  border-color: var(--v-line);
+}
+html #cyb-suite-bar .v-launch,
+html .top-actions .v-launch,
+.v-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 35px;
+  padding: 6px 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid var(--v-line);
+  border-radius: 6px;
+  background: var(--v-tint);
+  color: var(--v-accent);
+  font: 650 14px/1.25 system-ui;
+}
+html .v-launch:hover {
+  border-color: var(--v-accent);
+}
+html #cyb-suite-bar .v-launch svg,
+.v-launch svg {
+  flex: none;
+}
+#v-studio[hidden],
+#v-bar[hidden],
+#v-keys[hidden] {
+  display: none !important;
+}
+#v-studio,
+#v-bar,
+#v-keys {
+  display: block;
+  position: fixed;
+  z-index: 2147483601;
+  inset: 0;
+  max-width: 100%;
+  color: var(--v-ink);
+  background: var(--v-paper);
+}
+#v-bar {
+  inset: auto 12px 16px auto;
+  background: transparent;
+}
+#v-keys {
+  inset: auto 8px 4px 8px;
+  background: var(--v-paper);
+}
+html:has(#v-studio:not([hidden])),
+html:has(#v-studio:not([hidden])) body {
+  overflow: hidden !important;
+}
+html[data-cyb-site] :is(.card, .panel-card, .section-card) {
+  border-radius: 7px;
+  box-shadow: none;
+}
+html[data-cyb-site] :is(button, select, input, textarea, .card, h1, h2) {
+  letter-spacing: 0;
+}
+html[data-cyb-site] :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--v-accent);
+  outline-offset: 1px;
+}
+html[data-cyb-site] :is(.btn.primary, .btn-primary, .btn.primary-btn, .tab.active, .fab.primary) {
+  background: #106c62;
+  color: white;
+  border-color: #106c62;
+  box-shadow: none;
+}
+html[data-cyb-site] :is(button, .btn, .tab, .fab) {
+  border-radius: 6px;
+}
+html[data-cyb-site] #panel .brand,
+html[data-cyb-site] #toolbar :is(#tbTheme, #tbHelp, #cyb-tools-theme, #cyb-tools-help),
+html:is(
+    [data-cyb-site='math-algebra'],
+    [data-cyb-site='math-latex'],
+    [data-cyb-site='math-sequence'],
+    [data-cyb-site='math-theory']
+  )
+  body
+  > header,
+html[data-cyb-site='math-linear'] .page > .hero,
+html[data-cyb-site='math-equation'] body > header,
+html[data-cyb-site='math-fourier'] body > header > :not(.header-right),
+html[data-cyb-site='math-fourier'] .header-right > button {
+  display: none;
+}
+html #stage > .fab-row {
+  position: static;
+  display: flex;
+  justify-content: flex-end;
+  flex: none;
+  padding: 0;
+  gap: 6px;
+  transform: none;
+}
+html #stage .fab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: none;
+  min-height: 34px;
+  padding: 4px 12px;
+}
+html #stage #toolbar {
+  gap: 5px;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+}
+html #stage .tbtn {
+  font-size: 13px;
+  min-height: 34px;
+}
+html #stage #canvasWrap {
+  border-radius: 5px;
+}
+html #panel {
+  background: var(--v-wash);
+  scrollbar-width: thin;
+}
+html #panel .card,
+html #panel .section {
+  box-shadow: none;
+}
+html[data-cyb-site='math-geometry'] .title-bar {
+  display: none;
+}
+html[data-cyb-site='math-geometry'] :is(.menu-bar, .left-toolbar, .status-bar) {
+  background: var(--v-wash);
+  border-color: var(--v-line);
+  color: var(--v-ink);
+  box-shadow: none;
+}
+html[data-cyb-site='math-geometry'] .menu-bar {
+  height: auto;
+  min-height: 36px;
+  padding: 3px;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+html[data-cyb-site='math-geometry'] .menu-item {
+  font: 500 13px/1.5 system-ui;
+  padding: 5px 8px;
+  border-radius: 4px;
+}
+html[data-cyb-site='math-geometry'] .left-toolbar {
+  width: 48px;
+}
+html[data-cyb-site='math-geometry'] .tool-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+}
+html[data-cyb-site='math-geometry'] .tool-btn.active {
+  background: var(--v-tint);
+  border-color: var(--v-accent);
+}
+html[data-cyb-site='math-geometry'] .status-bar {
+  height: auto;
+  min-height: 28px;
+  flex-wrap: wrap;
+}
+html[data-cyb-site='math-fourier'] body > header {
+  padding: 4px 16px;
+}
+html[data-cyb-site='math-algebra'] .layout {
+  height: calc(100% - 6px);
+}
+#v-split {
+  width: 7px;
+  align-self: stretch;
+  cursor: col-resize;
+  background: var(--v-line);
+  border: 2px solid var(--v-wash);
+  touch-action: none;
+  flex: none;
+}
+#v-split:hover,
+#v-split:focus-visible {
+  background: var(--v-accent);
+}
+#v-home {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+  align-items: center;
+}
+#v-home .v-task {
+  font: 500 14px/1.4 system-ui;
+  color: var(--v-muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  min-height: 40px;
+}
+#v-home .v-task:hover {
+  color: var(--v-accent);
+  text-decoration: underline;
+}
+html[data-cyb-site='cyb-math'] .tool-card {
+  border: 1px solid var(--v-line);
+  border-radius: 7px;
+  box-shadow: none;
+}
+html[data-cyb-site='cyb-math'] .tool-card:hover {
+  border-color: var(--v-accent);
+  transform: none;
+}
+html[data-cyb-site='cyb-math'] .hero-main {
+  padding-top: 20px;
+}
+html[data-cyb-site='cyb-math'] .hero-main h1:after {
+  content: '2.0';
+  font: 600 14px system-ui;
+  color: var(--v-accent);
+  vertical-align: super;
+  margin-left: 9px;
+}
+@media (max-width: 760px) {
+  html #cyb-suite-bar {
+    padding: 3px 6px;
+    gap: 3px;
+    flex-wrap: nowrap;
+    min-height: 48px;
+  }
+  html
+    #cyb-suite-bar
+    :is(
+      .cyb-suite-current,
+      .suite-current,
+      .cyb-label,
+      .btn-label,
+      .cyb-suite-brand-text,
+      .suite-brand-text,
+      .cyb-suite-spacer,
+      .spacer
+    ) {
+    display: none;
+  }
+  html #cyb-suite-bar label:has(select) {
+    min-width: 0;
+  }
+  html #cyb-suite-bar .v-launch,
+  html .top-actions .v-launch {
+    padding: 0 6px;
+    min-height: 40px;
+    font-size: 13px;
+  }
+  html #cyb-suite-bar :is(.cyb-suite-select, .suite-select) {
+    min-width: 0;
+    width: 100%;
+    max-width: 146px;
+  }
+  html #cyb-suite-bar > label:has(.cyb-suite-select, .suite-select) {
+    flex: 1;
+  }
+  html #cyb-suite-bar .cyb-suite-btn,
+  html #cyb-suite-bar .icon-btn {
+    padding: 0;
+    min-width: 32px;
+    width: 36px;
+    min-height: 40px;
+  }
+  html #cyb-language-switcher select {
+    padding: 0 3px;
+    min-width: 54px;
+    max-width: 65px;
+  }
+  html #stage #toolbar {
+    flex-wrap: nowrap;
+    overflow: auto;
+    scrollbar-width: thin;
+    gap: 2px;
+    padding: 0 2px;
+  }
+  html #stage #toolbar .tbtn {
+    flex: none;
+    min-height: 39px;
+  }
+  html #stage > .fab-row {
+    gap: 4px;
+    justify-content: flex-start;
+  }
+  html #stage .fab {
+    min-height: 36px;
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+  html[data-cyb-site='math-geometry'] .menu-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  html[data-cyb-site='math-geometry'] .menu-item {
+    min-width: 0;
+    font-size: 12px;
+    text-align: center;
+    padding: 6px 0;
+  }
+  html[data-cyb-site='math-geometry'] .menu-item .dropdown-menu {
+    position: fixed;
+    top: 119px;
+    left: 8px;
+    right: 8px;
+    max-height: calc(100dvh - 136px);
+    overflow: auto;
+    text-align: left;
+  }
+  html[data-cyb-site='math-geometry'] .status-bar {
+    font-size: 11px;
+    gap: 2px;
+  }
+  html[data-cyb-site='math-geometry'] .status-section {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  html[data-cyb-site='math-complex'] .topbar {
+    gap: 4px;
+    padding-inline: 6px;
+    flex-wrap: wrap;
+  }
+  html[data-cyb-site='math-complex'] .top-actions {
+    gap: 3px;
+  }
+  html[data-cyb-site='math-complex'] .topbar :is(.overview, .current, .brand-text) {
+    display: none;
+  }
+}
+@media (orientation: portrait), (max-width: 650px) {
+  html #app:has(#v-split) {
+    flex-direction: column;
+  }
+  html #app:has(#v-split) > #panel {
+    width: auto;
+    flex: 1;
+    min-height: 0;
+  }
+  html #app:has(#v-split) > #stage {
+    flex: none;
+    order: -2;
+    height: var(--v-height, 47dvh);
+    padding: 4px 8px;
+    gap: 4px;
+  }
+  #v-split {
+    order: -1;
+    width: 100%;
+    height: 12px;
+    cursor: row-resize;
+    background: linear-gradient(var(--v-muted), var(--v-muted)) center/42px 4px no-repeat var(--v-wash);
+    border: 0;
+  }
+}
+@media (max-width: 440px) {
+  html #cyb-suite-bar .v-launch svg,
+  html .top-actions .v-launch svg {
+    display: none;
+  }
+}
+@media print {
+  body:has(#v-studio:not([hidden])) > *:not(#v-studio) {
+    display: none !important;
+  }
+  #v-studio {
+    position: static !important;
+    overflow: visible !important;
+  }
+  html:has(#v-studio:not([hidden])),
+  html:has(#v-studio:not([hidden])) body {
+    overflow: visible !important;
+    height: auto !important;
+    display: block !important;
+  }
+}
+.v-layer {
+  background: transparent;
+  color: var(--v-muted);
+  border: 0;
+  cursor: pointer;
+  padding: 5px;
+  min-width: 32px;
+  min-height: 34px;
+  vertical-align: middle;
+}
+.v-layer:hover {
+  background: var(--v-tint);
+  color: var(--v-accent);
+}
+html #funcList li:has(.v-layer) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 40px;
+}
+html #funcList li .v-layer:first-of-type {
+  margin-inline-start: 10px;
+}
+@media (max-width: 360px) {
+  html #cyb-suite-bar .v-launch {
+    font-size: 12px;
+    padding: 3px;
+  }
+  html #cyb-suite-bar .cyb-suite-btn,
+  html #cyb-suite-bar .icon-btn {
+    min-width: 29px;
+    width: 30px;
+  }
+}
+html[data-cyb-site='math-geometry'] .page-tabs {
+  position: static;
+  flex: none;
+  min-height: 32px;
+  border-color: var(--v-line);
+  background: var(--v-paper);
+  padding-inline: 8px;
+  overflow: auto;
+}
+html[data-cyb-site='math-geometry'] .page-tab {
+  border: 1px solid var(--v-line);
+  border-radius: 5px;
+  padding: 4px 12px;
+  white-space: nowrap;
+  color: var(--v-muted);
+  background: var(--v-wash);
+}
+html[data-cyb-site='math-geometry'] .page-tab.active {
+  background: var(--v-tint);
+  color: var(--v-accent);
+}
+html[data-cyb-site='math-equation'] body {
+  --acc: var(--v-accent);
+  --acc2: #107765;
+  --card: var(--v-paper);
+  --bg2: var(--v-wash);
+  --line: var(--v-line);
+}
+html[data-cyb-site='math-equation'] :is(.btn:not(.ghost), nav button.active) {
+  background: #116e62;
+}
+html[data-cyb-site='math-equation'] :is(input, select, textarea) {
+  background: var(--v-paper);
+}
+html[data-cyb-site='math-equation'] #btn-ang {
+  padding: 5px 9px;
+  flex: none;
+  background: var(--v-tint);
+  color: var(--v-accent);
+  border: 1px solid var(--v-line);
+  width: auto;
+}
+html[data-cyb-site='math-equation'] nav:not(#cyb-suite-bar) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+html[data-cyb-site='math-equation'] nav:not(#cyb-suite-bar) button {
+  padding: 8px 11px;
+  white-space: normal;
+}
+@media (max-width: 760px) {
+  html[data-cyb-site='math-equation'] nav:not(#cyb-suite-bar) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 6px 9px;
+    gap: 4px;
+  }
+  html[data-cyb-site='math-equation'] nav:not(#cyb-suite-bar) button {
+    min-height: 40px;
+    height: 100%;
+    font-size: 13px;
+    padding: 6px;
+  }
+  html #cyb-suite-bar {
+    overflow: visible;
+  }
+  html #cyb-suite-bar :is(select.cyb-suite-select, select.suite-select) {
+    padding-inline: 5px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  html #cyb-suite-bar .v-launch {
+    font-size: 13px !important;
+    padding: 4px 7px;
+  }
+  html #cyb-suite-bar > label:not(#cyb-language-switcher) {
+    overflow: hidden;
+  }
+  html[data-cyb-site='math-geometry'] .left-toolbar {
+    overflow-y: auto;
+  }
+  html[data-cyb-site='math-geometry'] .status-bar {
+    max-height: 55px;
+    overflow: auto;
+  }
+}
+@media (max-width: 480px) {
+  html #cyb-suite-bar .v-launch .caption {
+    max-width: 92px;
+    white-space: normal;
+  }
+}
+#v-panel-toggle {
+  min-height: 35px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--v-line);
+  border-radius: 5px;
+  color: var(--v-accent);
+  background: var(--v-paper);
+  cursor: pointer;
+  flex: none;
+}
+html #stage:fullscreen {
+  background: var(--v-paper);
+  height: 100dvh !important;
+}
+html[data-cyb-site='math-tools-pro'] .term-in {
+  flex-wrap: wrap;
+}
+#v-python {
+  max-width: 120px;
+  font-size: 13px;
+}

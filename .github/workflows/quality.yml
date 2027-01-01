@@ -25,6 +25,10 @@ jobs:
       - name: Check user journeys
         run: |
           npm ci
+          npm run web2:build
+          npm run test:web2
+          npm run test:web2:package
+          npm run test:web2:ui
           npm run test:ux
           npm run test:platform
       - name: Install desktop test runtime
@@ -50,6 +54,7 @@ jobs:
           name: math-regression-report
           path: |
             test-results/math-regression.json
+            test-results/web2/*.json
             test-results/ux/journeys.json
             test-results/ux/downloads.json
             test-results/ux/platform.json

@@ -16,6 +16,7 @@ async function test(name, action) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'zh-CN', acceptDownloads: true });
   const page = await context.newPage();
   page.setDefaultTimeout(5000);
+  page.setDefaultNavigationTimeout(30000);
   await page.addInitScript(() => {
     window.__copies = [];
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => window.__copies.push(text) }, configurable: true });

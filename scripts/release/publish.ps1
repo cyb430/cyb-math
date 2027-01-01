@@ -18,12 +18,16 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Release verification failed' }
 
   if (-not $SkipCloudflare) {
+    npm ci
+    if ($LASTEXITCODE -ne 0) { throw 'Web dependency installation failed' }
+    node scripts/web2/build.mjs
+    if ($LASTEXITCODE -ne 0) { throw 'Web build failed' }
     npm ci --prefix work/cyb-math-download
     if ($LASTEXITCODE -ne 0) { throw 'Download-center dependency installation failed' }
     $wrangler = Join-Path $repositoryRoot 'work\cyb-math-download\node_modules\.bin\wrangler.cmd'
     foreach ($site in $release.sites) {
       Write-Output "Deploying $($site.project) -> $($site.domain)"
-      & $wrangler pages deploy (Join-Path $repositoryRoot "sites\$($site.directory)") --project-name $site.project --branch main --commit-dirty=true
+      & $wrangler pages deploy (Join-Path $repositoryRoot "outputs\pages\$($site.directory)") --project-name $site.project --branch main --commit-dirty=true
       if ($LASTEXITCODE -ne 0) { throw "Pages deployment failed: $($site.project)" }
     }
 

@@ -4,7 +4,7 @@ CYB Math 的公开源码与发布报告版本库，整合早期独立页面、V1
 
 ## 当前版本
 
-`main` 分支中的 `sites/` 是 **2026-09-28 跨平台体验改进版**（简体中文、繁體中文、English），包含主站和 12 个工具站。本次发布到 GitHub，不代表线上 Cloudflare 网站或百度网盘已同步升级；原有域名和旧版本链接保留。
+**CYB Math Web 2.0** 覆盖 [主站](https://cyb-math.cn/) 和 12 个工具站，支持简体中文、繁體中文和 English。进入各工具顶栏的工作台，或从主站数学案例库选择公式。详见 [功能、数据与验收说明](docs/reports/WEB2.md)。下载中心现有应用及随附源码沿用独立的版本号和发布清单。
 
 - `sites/cyb-math`：主站 `https://cyb-math.cn/`
 - `sites/math-3d`：3D 绘图
@@ -20,7 +20,7 @@ CYB Math 的公开源码与发布报告版本库，整合早期独立页面、V1
 - `sites/math-theory`：数论工具
 - `sites/math-tools-pro`：数学实用工具
 
-每个站点目录都可作为独立的 Cloudflare Pages 静态站点发布。
+`sites/` 保留单文件离线页面。运行 `npm ci` 和 `npm run web2:build`，将 `outputs/pages/` 下的各站目录分别用于 Cloudflare Pages，包含按需加载的计算引擎和离线缓存脚本。
 
 ## 仓库结构
 
