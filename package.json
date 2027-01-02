@@ -1,6 +1,6 @@
 {
   "name": "cyb-math-release",
-  "version": "2026.9.28",
+  "version": "2027.1.2",
   "private": true,
   "description": "CYB Math quality gates and release automation",
   "scripts": {

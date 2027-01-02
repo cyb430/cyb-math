@@ -1,6 +1,6 @@
 {
   "name": "cyb-math-desktop",
-  "version": "1.0.6",
+  "version": "2.0.0",
   "description": "CYB Math 离线桌面版",
   "main": "main.cjs",
   "author": "CYB Math",
@@ -12,6 +12,9 @@
     "test:electron": "electron test-electron.cjs",
     "test:math": "electron tests/math-regression/runner.cjs",
     "test": "npm run audit && npm run test:electron",
+    "build:native": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File native/build.ps1",
+    "prebuild": "npm run build:native",
+    "prebuild:dir": "npm run build:native",
     "build": "electron-builder --win nsis portable --x64",
     "build:dir": "electron-builder --dir --win --x64"
   },
@@ -30,6 +33,10 @@
       "package.json"
     ],
     "extraResources": [
+      {
+        "from": "native/build/CYB-Desk.exe",
+        "to": "CYB-Desk.exe"
+      },
       {
         "from": "sites",
         "to": "sites",

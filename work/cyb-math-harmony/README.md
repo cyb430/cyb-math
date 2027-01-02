@@ -1,6 +1,6 @@
 # CYB Math for HarmonyOS NEXT
 
-This is a native HarmonyOS Stage application written in ArkTS/ArkUI. It does not use Android compatibility. The home/tool picker, favorites, tablet rail, math shortcut keys, document picker, system share, preferences and lifecycle are native. All 13 mathematical tools use the same self-contained offline HTML engines as the web and other applications inside ArkWeb, so formulas and regression behavior remain aligned.
+This HarmonyOS Stage application opens with an ArkUI calculator. The exact arithmetic parser, statistics, editable history, tool picker, favorites, tablet rail, math keys, document picker and system share are implemented in ArkTS. ArkWeb is mounted on demand for the suite overview and twelve specialist tools, using the same offline content as the other platforms.
 
 ## Build
 

@@ -19,6 +19,17 @@ function newer(a, b) { const x = a.split('.').map(Number), y = b.split('.').map(
 function validateProject(raw) {
   if (typeof raw !== 'string' || Buffer.byteLength(raw) > MAX_PROJECT_BYTES) throw new Error('Invalid project size');
   const data = JSON.parse(raw);
+  if (data?.format === 'CYB-Math-Project' && data.version === 2) {
+    const active = data.active ?? 0;
+    if (!Array.isArray(data.pages) || !data.pages.length || data.pages.length > 100 ||
+      !Number.isInteger(active) || active < 0 || active >= data.pages.length ||
+      !data.pages.every(q => q && Object.values(SITE_BY_APP_HOST).includes('math-' + q.site) &&
+        typeof q.mode === 'string' && typeof q.t === 'string' && q.t.length <= 80000 &&
+        typeof q.p === 'string' && q.p.length <= 4000 && Number.isFinite(q.k) &&
+        (q.note == null || typeof q.note === 'string' && q.note.length <= 10000))) throw Error('Invalid project pages');
+    data.site = 'math-' + data.pages[active].site;
+    return data;
+  }
   if (data?.format !== 'CYB-Math-Project' || data.version !== 1 || !Object.values(SITE_BY_APP_HOST).includes(data.site) || !Array.isArray(data.fields) || !Array.isArray(data.storage) || data.fields.length > 1000 || data.storage.length > 500 || typeof data.hash !== 'string' || data.hash.length > 2 * 1024 * 1024) throw new Error('Invalid CYB Math project');
   for (const field of data.fields) {
     if (!field || typeof field.id !== 'string' || field.id.length > 200 || typeof field.value !== 'string' || field.value.length > 100000 || typeof field.checked !== 'boolean') throw new Error('Invalid project field');
@@ -44,7 +55,10 @@ async function rememberSession(window) {
 async function saveProject(window) {
   const raw = await snapshot(window);
   const result = await dialog.showSaveDialog(window, { title: labels(window).save, defaultPath: path.join(app.getPath('documents'), 'CYB-Math.cybmath.json'), filters: [{ name: 'CYB Math', extensions: ['cybmath.json'] }] });
-  if (!result.canceled && result.filePath) fs.writeFileSync(result.filePath, raw);
+  if (!result.canceled && result.filePath) {
+    await fs.promises.writeFile(result.filePath, raw);
+    app.addRecentDocument(result.filePath);
+  }
   return !result.canceled;
 }
 async function restoreProject(window, raw) {
@@ -52,6 +66,10 @@ async function restoreProject(window, raw) {
   const host = Object.keys(SITE_BY_APP_HOST).find(key => SITE_BY_APP_HOST[key] === data.site);
   const current = new URL(window.webContents.getURL());
   if (current.hostname !== host) await window.loadURL(`cyb-math://${host}/?lang=${window.cybLanguage || 'zh-Hans'}`);
+  if (data.version === 2) {
+    await window.webContents.executeJavaScript('window.CYBSession.stage(' + JSON.stringify(raw) + ')');
+    return;
+  }
   const loaded = new Promise((resolve, reject) => {
     const cleanup = () => { clearTimeout(timer); window.webContents.removeListener('did-finish-load', done); };
     const done = () => { cleanup(); resolve(); };
@@ -71,7 +89,7 @@ async function openProject(window) {
   const answer = await dialog.showMessageBox(window, { type: 'question', message: l.replace, buttons: [l.cancel, l.continue], defaultId: 0, cancelId: 0 });
   if (answer.response !== 1) return false;
   await rememberSession(window);
-  await restoreProject(window, raw); return true;
+  await restoreProject(window, raw); app.addRecentDocument(file); return true;
 }
 async function exportPDF(window) {
   const result = await dialog.showSaveDialog(window, { title: labels(window).pdf, defaultPath: 'CYB-Math.pdf', filters: [{ name: 'PDF', extensions: ['pdf'] }] });
@@ -105,12 +123,24 @@ async function checkUpdates(window, manual = false) {
 function installMenu(window) {
   if (window.isDestroyed()) return;
   const l = labels(window);
+  const names = window.cybLanguage === 'en' ? ['Studio','Examples','Calculate','Keep on top'] :
+    window.cybLanguage === 'zh-Hant' ? ['工作臺','案例庫','計算','視窗置頂'] : ['工作台','案例库','计算','窗口置顶'];
+  const command = method => () => window.webContents.executeJavaScript('window.CYBStudio?.' + method + '()').catch(() => {});
   const run = operation => () => Promise.resolve(operation(window)).catch(error => { if (!window.isDestroyed()) void dialog.showMessageBox(window, { type: 'error', message: l.failed, detail: error.message }); });
   const items = Object.keys(SITE_BY_APP_HOST).map((host, i) => ({ label: window.cybLanguage === 'en' ? englishTools[i] : window.cybLanguage === 'zh-Hant' ? traditionalTools[i] : LABEL_BY_APP_HOST[host], click: run(async () => { await rememberSession(window); await window.loadURL(`cyb-math://${host}/?lang=${window.cybLanguage || 'zh-Hans'}`); }) }));
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: l.file, submenu: [{ label: l.open, accelerator: 'CmdOrCtrl+O', click: run(openProject) }, { label: l.save, accelerator: 'CmdOrCtrl+S', click: run(saveProject) }, { type: 'separator' }, { label: l.print, accelerator: 'CmdOrCtrl+P', click: () => window.webContents.print({ printBackground: true }) }, { label: l.pdf, click: run(exportPDF) }, { label: l.folder, click: () => void shell.openPath(app.getPath('downloads')) }, { type: 'separator' }, { role: 'quit' }] },
     { label: l.edit, submenu: [{ role: 'undo' }, { role: 'redo' }, { type: 'separator' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }] },
     { label: l.tools, submenu: items },
+    { label: names[0], submenu: [
+      ...(app.cybDesk ? [{ label: window.cybLanguage === 'en' ? 'Exact calculation' : window.cybLanguage === 'zh-Hant' ? '精確計算' : '精确计算', accelerator: 'CmdOrCtrl+Shift+J', click: () => app.cybDesk() }] : []),
+      { label: names[0], accelerator: 'CmdOrCtrl+J', click: command('toggle') },
+      { label: names[1], accelerator: 'CmdOrCtrl+K', click: command('cases') },
+      { label: names[2], accelerator: 'F9', click: command('calculate') },
+      { label: l.pdf, accelerator: 'CmdOrCtrl+Shift+P', click: run(exportPDF) },
+      { type: 'separator' },
+      { label: names[3], accelerator: 'CmdOrCtrl+Shift+T', type: 'checkbox', checked: window.isAlwaysOnTop(), click: item => window.setAlwaysOnTop(item.checked) }
+    ] },
     { label: l.view, submenu: [{ label: l.home, accelerator: 'CmdOrCtrl+Home', click: items[0].click }, { label: l.back, accelerator: 'Alt+Left', click: () => { if (window.webContents.navigationHistory.canGoBack()) window.webContents.navigationHistory.goBack(); } }, { type: 'separator' }, { role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { role: 'togglefullscreen' }] },
     { label: l.help, submenu: [{ label: l.update, click: () => void checkUpdates(window, true) }, { label: l.automatic, type: 'checkbox', checked: preferences().automaticUpdates !== false, click: item => writePreferences({ ...preferences(), automaticUpdates: item.checked }) }] }
   ]));

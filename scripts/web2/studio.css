@@ -535,6 +535,19 @@ summary {
     font-size: 13px;
   }
 }
+@media screen and (max-height: 540px) {
+  :host(.native) header {min-height: 42px; padding-block: 1px}
+  :host(.native) aside, :host(.native) main {padding: 8px 12px}
+  :host(.native) aside:focus-within textarea#input {min-height: 72px; max-height: 28dvh}
+  :host(.native) .graph {height: 165px}
+  :host(.native) .layout:has(aside textarea:focus,aside input:focus) main {flex-basis: 26%}
+}
+@media screen and (min-width: 600px) and (max-width: 760px) and (orientation: landscape) {
+  :host(.native) .layout {display: grid; grid-template-columns: 44% minmax(0,1fr)}
+  :host(.native) .split {display:none}
+  :host(.native) main {order: 0}
+  :host(.native.wide) .layout {grid-template-columns: 100%}
+}
 @media print {
   .shell,
   .layout,

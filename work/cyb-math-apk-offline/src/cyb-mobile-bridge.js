@@ -196,10 +196,11 @@
     document.head.appendChild(style);
     function pageState() {
       var file = location.pathname.split('/').pop() || 'index.html';
-      host.pageState({ file: file, language: document.documentElement.lang, dark: document.documentElement.dataset.theme === 'dark' || document.body.classList.contains('dark') }).then(function (response) {
+      host.pageState({ file: file, language: document.documentElement.lang, studio: !!window.CYBStudio?.active(), dark: document.documentElement.dataset.theme === 'dark' || document.body.classList.contains('dark') }).then(function (response) {
         if (response?.project) window.CYBSession.stage(response.project);
       }).catch(exportFailed);
     }
+    window.addEventListener('cyb-studio-state', pageState);
     window.addEventListener('cyb-editor-state', function (event) { host.editorState(event.detail).catch(function () {}); });
     document.addEventListener('change', function (event) { if (event.target.closest('#cyb-language-switcher')) setTimeout(pageState, 50); });
     new MutationObserver(pageState).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
@@ -225,11 +226,14 @@
         } catch (error) { exportFailed(error); }
       },
       share: function () {
+        const link = window.CYBStudio?.link();
+        if (link) return share({ title: 'CYB Math', url: link }).catch(exportFailed);
         var button = document.querySelector('#cyb-suite-share, #shareBtn, #btn-share, #fabShare');
         if (button) button.click();
         else share({ title: document.title, url: officialPageUrl() }).catch(exportFailed);
       },
       closeOverlay: function () {
+        if (window.CYBStudio?.back()) return true;
         var overlay = Array.from(document.querySelectorAll('[role=dialog],.modal,.dialog-overlay,.overlay,#helpPanel,#helpModal,#help-modal,#welcomeOverlay')).find(function (el) { return !el.hidden && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().height > 50; });
         if (!overlay) return false;
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));

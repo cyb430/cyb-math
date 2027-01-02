@@ -107,7 +107,16 @@ const texKeys =
   '\\frac{}{} \\sqrt{} ^{} _{} \\pi \\int \\sum \\infty \\alpha \\beta \\theta \\le \\ge \\cdot'
 const labelFor = (s) => sites[s]?.[0] || 'CYB Math'
 const modeFor = (q) => sites[q.site]?.[3].find((v) => v[0] === q.mode)
+const nativeMobile = () => !!(window.CYBNative || window.CYBHarmony || window.CYBApp || window.Capacitor?.isNativePlatform?.())
 const base = (site) => {
+  if (nativeMobile()) {
+    const file = site === 'cyb-math' ? 'index' : site === 'geometry' ? 'math-geometry-theorems' : 'math-' + site
+    return new URL(file + '.html', location.href)
+  }
+  if (location.protocol === 'cyb-math:') {
+    const host = site === 'cyb-math' ? 'main' : site === 'tools-pro' ? 'tools' : site
+    return new URL('cyb-math://' + host + '/')
+  }
   if (location.protocol === 'file:' && location.pathname.endsWith('/index.html') && !window.CYBNative)
     return new URL('../' + (site === 'cyb-math' ? site : 'math-' + site) + '/index.html', location.href)
   if (window.CYBNative || /\/(?:harmony|android)\//.test(location.pathname))
@@ -130,8 +139,8 @@ function valid(q) {
     (!q.note || (typeof q.note === 'string' && q.note.length < 10001))
   )
 }
-function route(q) {
-  const u = base(q.site)
+function route(q, shared = false) {
+  const u = shared ? new URL('https://' + urls[q.site] + '/') : base(q.site)
   u.searchParams.set('lang', $('#cyb-language-switcher select')?.value || 'zh-Hans')
   u.hash = 'studio=' + encodeURIComponent(JSON.stringify(q))
   return u.toString()
@@ -283,6 +292,7 @@ function close() {
   clearVisual()
   root.hidden = true
   root.classList.remove('wide')
+  window.dispatchEvent(new Event('cyb-studio-state'))
   library.hidden = true
   for (const e of document.querySelectorAll('[data-v-inert]')) {
     e.inert = false
@@ -295,6 +305,7 @@ function close() {
 }
 function activate() {
   root.hidden = false
+  window.dispatchEvent(new Event('cyb-studio-state'))
   library.hidden = true
   for (const e of document.body.children)
     if (e !== root && !e.inert && !['STYLE', 'SCRIPT'].includes(e.tagName)) {
@@ -526,6 +537,7 @@ function bookFile() {
   )
 }
 function restoreFile() {
+  if (nativeMobile()) return (window.CYBApp || window.CYBHarmony).openProject()
   openFile('.json', (raw) => {
     const obj = JSON.parse(raw)
     if (obj.version === 1 && window.CYBSession) {
@@ -757,7 +769,7 @@ function transfers(v, q) {
         target.k = q.k
       const a = el('a', '', label || labelFor(site))
       a.href = route(target)
-      a.target = '_blank'
+      a.target = nativeMobile() || location.protocol === 'cyb-math:' ? '_self' : '_blank'
       a.rel = 'noopener noreferrer'
       controls.append(a)
     }
@@ -1393,7 +1405,7 @@ function baseSetup() {
       e.target.readOnly ||
       e.target.closest('.term-in') ||
       innerWidth > 820 ||
-      window.CYBNative
+      nativeMobile()
     )
       return
     const area = e.target
@@ -1557,8 +1569,9 @@ function init() {
   const share = button(
     '分享链接|Share',
     () => {
-      const u = route(data())
+      const u = route(data(), true)
       if (u.length > 32000) return say('链接过长，请导出文件|Export large projects')
+      if (nativeMobile() && navigator.share) return navigator.share({title:'CYB Math', url:u}).catch(() => {})
       copy(u)
     },
     Share2,
@@ -1689,7 +1702,7 @@ function init() {
     Keyboard,
     'icon',
   )
-  keybar.hidden = !read('keys', innerWidth < 760)
+  keybar.hidden = nativeMobile() || !read('keys', innerWidth < 760)
   inputs.prepend(keys)
   editor.append(paramLabel, p, kWrap)
   const study = button('学习模式|Study', () => {
@@ -1741,9 +1754,45 @@ function init() {
   if (isDoc) actions.hidden = true
 }
 const hash = window.cybStudioHash || location.hash
+function projectState() {
+  if (root.hidden || home && !book.length) return null
+  const activePage = home ? null : data()
+  const pages = [...book]
+  let active = activePage ? pages.findIndex(q => JSON.stringify(q) === JSON.stringify(activePage)) : 0
+  if (active < 0) { active = pages.length; pages.push(activePage) }
+  if (pages.length > 100 || !pages.every(valid)) throw Error('Invalid notebook or too many pages')
+  return { format:'CYB-Math-Project', version:2, active, pages, site:'math-'+pages[active].site }
+}
+function restoreStudio(project) {
+  const q = project.pages[project.active ?? 0]
+  if (!valid(q) || q.site !== id || !project.pages.every(valid)) throw Error('Invalid project destination')
+  book = project.pages.slice()
+  keepBook()
+  undo = []; redo = []
+  load(q, false)
+}
+function studioBack() {
+  if (root.hidden) return false
+  if (!library.hidden && !home) library.hidden = true
+  else close()
+  return true
+}
 function boot() {
   init()
   baseSetup()
+  window.CYBStudio = Object.freeze({
+    active: () => !root.hidden, valid, snapshot: projectState, restore: restoreStudio,
+    toggle: () => { if (root.hidden) launch.click(); else studioBack() },
+    cases: () => { if (root.hidden && !home) launch.click(); collection() },
+    back: studioBack, link: () => !root.hidden && !home ? route(data(), true) : '',
+    calculate: () => { if (!home && !root.hidden && library.hidden) calculate() },
+  })
+  if (nativeMobile()) {
+    root.classList.add('native')
+    area.addEventListener('focus', () => {
+      setTimeout(() => { if (studio.activeElement === area) area.scrollIntoView({ block:'nearest' }) }, 250)
+    })
+  }
   if (hash.startsWith('#studio=')) {
     try {
       const q = JSON.parse(decodeURIComponent(hash.slice(8)))

@@ -20,6 +20,13 @@ for(const item of release.artifacts){
     response=await fetchLocal(route,{'If-None-Match':`W/${etag}`});assert.equal(response.status,304);
   });
 }
+await check('Previous download links point to the archived release',async()=>{
+  for (const name of ['CYB-Math-1.0.6-x64-Setup.exe','CYB-Math-1.0.6-x64-Portable.exe','CYB-Math-Android-1.0.5.apk','CYB-Math-Source-2026-09-28.zip']) {
+    const response=await fetchLocal('/files/'+name);
+    assert.equal(response.status,302);
+    assert.equal(response.headers.get('Location'),'https://github.com/cyb430/cyb-math/releases/download/v2026.09.28/'+name);
+  }
+});
 await check('Routes reject unsafe or unsupported requests',async()=>{
   assert.equal((await fetchLocal('/files/%ZZ')).status,400);
   assert.equal((await fetchLocal('/files/../missing')).status,404);

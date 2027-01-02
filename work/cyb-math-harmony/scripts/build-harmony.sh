@@ -2,14 +2,15 @@
 set -euo pipefail
 project="$(cd "$(dirname "$0")/.." && pwd)"
 root="$(cd "$project/../.." && pwd)"
-tools="$root/.toolchain/harmony/sdk/command-line-tools"
+portable="${CYB_HARMONY_ROOT:-$root/.toolchain/harmony}"
+tools="$portable/sdk/command-line-tools"
 case "$root" in /mnt/c/*) echo 'New tools and caches must not be installed on C:' >&2; exit 1;; esac
-export HOME="$root/.harmony-home"
+export HOME="${CYB_HARMONY_CACHE:-$root/.harmony-home}"
 export HVIGOR_USER_HOME="$HOME/.hvigor"
 export OHPM_HOME="$HOME/.ohpm"
 export DEVECO_NODE_HOME="$tools/tool/node"
 export DEVECO_SDK_HOME="$tools/sdk"
-java="$root/.toolchain/harmony/java"
+java="$portable/java"
 if [ -d "$java/jdk" ]; then
   export JAVA_HOME="$java/jdk"
   export DEVECO_JAVA_HOME="$JAVA_HOME"

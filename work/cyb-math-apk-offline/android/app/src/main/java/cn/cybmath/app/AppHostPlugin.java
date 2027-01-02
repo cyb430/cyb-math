@@ -22,7 +22,7 @@ public class AppHostPlugin extends Plugin {
             if (!(getActivity() instanceof MainActivity)) { call.reject("Native host unavailable"); return; }
             ((MainActivity) getActivity()).nativeShell().pageState(call.getData());
             JSObject response = new JSObject();
-            String pending = ((MainActivity) getActivity()).nativeShell().takePendingProject();
+            String pending = ((MainActivity) getActivity()).nativeShell().takePendingProject(call.getString("file", ""));
             if (pending != null) response.put("project", pending);
             call.resolve(response);
         });
@@ -83,9 +83,10 @@ public class AppHostPlugin extends Plugin {
         if (raw.length() > 12 * 1024 * 1024 || !NativeShell.validFile(file)) { call.reject("Invalid project destination"); return; }
         try {
             JSONObject project = new JSONObject(raw);
-            String site = project.getString("site");
+            int version = project.getInt("version");
+            String site = version == 2 ? "math-" + project.getJSONArray("pages").getJSONObject(project.optInt("active", 0)).getString("site") : project.getString("site");
             String expected = "cyb-math".equals(site) ? "index.html" : "math-geometry".equals(site) ? "math-geometry-theorems.html" : site + ".html";
-            if (!"CYB-Math-Project".equals(project.getString("format")) || project.getInt("version") != 1 || !file.equals(expected)) throw new IllegalArgumentException("Project and tool do not match");
+            if (!"CYB-Math-Project".equals(project.getString("format")) || (version != 1 && version != 2) || !file.equals(expected)) throw new IllegalArgumentException("Project and tool do not match");
         } catch (Exception error) { call.reject("Invalid project destination", error); return; }
         getActivity().runOnUiThread(() -> {
             ((MainActivity) getActivity()).nativeShell().openProject(file, raw);

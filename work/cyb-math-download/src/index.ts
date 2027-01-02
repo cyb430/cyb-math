@@ -19,15 +19,15 @@ const UI = Object.freeze({
   'zh-Hans': {
     htmlLang: 'zh-CN', meta: '下载 CYB Math Windows、Android 离线版与当前项目源码。', title: '下载中心｜CYB Math',
     back: '返回工具总览 →', kicker: '下载中心', heading: '把完整数学工具箱\n带到你的设备上',
-    lead: 'Windows 与 Android 版均可离线使用；免费、无需登录。源码包同步提供，方便学习、检查与本地构建。',
+    lead: '2.0 打开即用原生计算器，支持分数、小数、统计和历史续算。12 个专业工具共用离线网页引擎，提供 71 个工作台模式和 136 个案例。',
     proofs: ['本地计算', '无需登录', '公开 SHA-256', 'Cloudflare 分发'], downloadsLabel: '下载项目',
     version: '版本', download: '下载', fileInfo: '文件信息与 SHA-256', copyHash: '复制校验值', copied: '已复制', manualCopy: '请手动复制',
     mirrorKicker: '旧版备用下载', mirrorTitle: '百度网盘下载', mirrorText: '此备用链接记录的是较旧快照：Windows 1.0.5、Android 1.0.4 和 2026-09-24 源码包。当前版本请使用上方下载按钮。',
     harmonyKicker: '开发进度', harmonyTitle: '鸿蒙版 · 工程预览', harmonyStatus: '尚未开放安装',
-    harmonyLead: 'HarmonyOS NEXT 原生工程已可构建，但尚无可供用户安装的签名包。以下是当前实际进度，不代表正式发布。',
+    harmonyLead: '鸿蒙 2.0 使用 ArkUI 原生计算首页和历史记录，专业工具运行在 ArkWeb 中。工程包已编译，待签名和真机验证后开放安装。',
     harmonySteps: [
       ['已完成', '原生应用界面', '工具导航、收藏、平板布局、数学符号按键及系统文件与分享入口。'],
-      ['已完成', '离线数学工具与工程构建', '13 个数学工具页面已集成，工程已生成未签名 HAP。'],
+      ['已完成', '离线数学工具与工程构建', '主站和 12 个数学工具已集成，已生成 2.0 未签名 HAP。'],
       ['待完成', '签名与设备验收', '配置开发者签名，在鸿蒙真机上验证安装、性能和完整功能。'],
       ['待完成', '正式发布', '完成发布签名、最终验收后提供安装包。'],
     ],
@@ -39,15 +39,15 @@ const UI = Object.freeze({
   'zh-Hant': {
     htmlLang: 'zh-Hant', meta: '下載 CYB Math Windows、Android 離線版與目前的專案原始碼。', title: '下載中心｜CYB Math',
     back: '返回工具總覽 →', kicker: '下載中心', heading: '把完整的數學工具箱\n帶到你的裝置上',
-    lead: 'Windows 與 Android 版本均可離線使用；免費、無須登入。同時提供原始碼，方便學習、檢查與在本機建置。',
+    lead: '2.0 開啟即用原生計算機，支援分數、小數、統計和歷史續算。12 個專業工具共用離線網頁引擎，提供 71 個工作臺模式和 136 個案例。',
     proofs: ['本機運算', '無須登入', '公開 SHA-256', 'Cloudflare 分發'], downloadsLabel: '下載項目',
     version: '版本', download: '下載', fileInfo: '檔案資訊與 SHA-256', copyHash: '複製校驗值', copied: '已複製', manualCopy: '請手動複製',
     mirrorKicker: '舊版備用下載', mirrorTitle: '百度網盤下載', mirrorText: '此備用連結記錄的是較舊快照：Windows 1.0.5、Android 1.0.4 與 2026-09-24 原始碼壓縮檔。目前版本請使用上方下載按鈕。',
     harmonyKicker: '開發進度', harmonyTitle: '鴻蒙版 · 工程預覽', harmonyStatus: '尚未開放安裝',
-    harmonyLead: 'HarmonyOS NEXT 原生專案已可建置，但尚無可供使用者安裝的簽章套件。以下為目前實際進度，並非正式發佈。',
+    harmonyLead: '鴻蒙 2.0 採用 ArkUI 原生計算首頁與歷史紀錄，專業工具在 ArkWeb 中執行。工程套件已編譯，待簽章與實機驗證後開放安裝。',
     harmonySteps: [
       ['已完成', '原生應用程式介面', '工具導覽、收藏、平板配置、數學符號按鍵及系統檔案與分享入口。'],
-      ['已完成', '離線數學工具與專案建置', '13 個數學工具頁面已整合，專案已產生未簽章 HAP。'],
+      ['已完成', '離線數學工具與專案建置', '主站和 12 個數學工具已整合，已產生 2.0 未簽章 HAP。'],
       ['待完成', '簽章與裝置驗收', '設定開發者簽章，在鴻蒙實機上驗證安裝、效能與完整功能。'],
       ['待完成', '正式發佈', '完成發佈簽章及最終驗收後提供安裝套件。'],
     ],
@@ -59,15 +59,15 @@ const UI = Object.freeze({
   en: {
     htmlLang: 'en', meta: 'Download CYB Math for Windows and Android, or get the current project source.', title: 'Downloads | CYB Math',
     back: 'Back to all tools →', kicker: 'Download center', heading: 'Take the complete math toolkit\nwith you',
-    lead: 'The Windows and Android apps work fully offline. They are free and require no account. The source archive is also available for learning, review, and local builds.',
+    lead: 'Start with a native calculator for exact fractions, decimals, statistics and reusable history. The 12 specialist tools share an offline web engine with 71 Studio modes and 136 examples.',
     proofs: ['Runs locally', 'No sign-in', 'Published SHA-256', 'Cloudflare delivery'], downloadsLabel: 'Downloads',
     version: 'Version', download: 'Download', fileInfo: 'File details and SHA-256', copyHash: 'Copy checksum', copied: 'Copied', manualCopy: 'Copy manually',
     mirrorKicker: 'Older backup', mirrorTitle: 'Baidu Netdisk download', mirrorText: 'This backup lists an older snapshot: Windows 1.0.5, Android 1.0.4, and the 2026-09-24 source archive. Use the buttons above for the current release.',
     harmonyKicker: 'Development progress', harmonyTitle: 'HarmonyOS NEXT · Engineering preview', harmonyStatus: 'Not yet installable',
-    harmonyLead: 'The native HarmonyOS NEXT project builds, but there is no signed package for users to install yet. This is the current development status, not a release.',
+    harmonyLead: 'The 2.0 build includes a native ArkUI calculator and history. Specialist tools use ArkWeb. Signing and physical device tests are pending.',
     harmonySteps: [
       ['Complete', 'Native app interface', 'Tool navigation, favorites, tablet layout, math-symbol keys, and system file and share entry points.'],
-      ['Complete', 'Offline math tools and build', 'All 13 math-tool pages are integrated and the project builds an unsigned HAP.'],
+      ['Complete', 'Offline math tools and build', 'The home page and 12 tools are included in an unsigned 2.0 HAP.'],
       ['Pending', 'Signing and device validation', 'Configure developer signing and verify installation, performance, and features on a HarmonyOS device.'],
       ['Pending', 'Public release', 'Provide an installable package after release signing and final validation.'],
     ],
@@ -83,76 +83,76 @@ const RELEASE_COPY = Object.freeze({
     'windows-setup': ['Windows 安装版', 'Windows 10 / 11 · x64', '可选择安装目录，并创建桌面与开始菜单快捷方式。'],
     'windows-portable': ['Windows 便携版', 'Windows 10 / 11 · x64', '无需安装，下载后直接运行，适合 U 盘或临时使用。'],
     android: ['Android 版', 'Android 7.0 及以上', '数学计算离线可用；仅升级检查使用网络。首次安装需允许安装未知应用。'],
-    source: ['项目源码 · 发布快照', '网页 + Windows + Android + 鸿蒙工程', '2026-09-28 发布快照；仓库 main 分支包含后续改动。鸿蒙正式签名包尚未提供。'],
+    source: ['项目源码 · 2.0', '网页 + Windows + Android + 鸿蒙工程', '包含 2.0 构建脚本、数学测试和鸿蒙工程。签名材料不随源码分发。'],
   },
   'zh-Hant': {
     'windows-setup': ['Windows 安裝版', 'Windows 10 / 11 · x64', '可選擇安裝位置，並建立桌面與開始功能表捷徑。'],
     'windows-portable': ['Windows 免安裝版', 'Windows 10 / 11 · x64', '下載後即可直接執行，適合隨身碟或臨時使用。'],
     android: ['Android 版', 'Android 7.0 以上', '數學計算可離線使用；僅檢查更新時使用網路。首次安裝需允許未知來源。'],
-    source: ['專案原始碼 · 發佈快照', '網頁 + Windows + Android + 鴻蒙專案', '2026-09-28 發佈快照；倉庫 main 分支包含後續變更。尚無鴻蒙正式簽章套件。'],
+    source: ['專案原始碼 · 2.0', '網頁 + Windows + Android + 鴻蒙專案', '包含 2.0 建置指令碼、數學測試和鴻蒙專案。簽章資料不隨原始碼散發。'],
   },
   en: {
     'windows-setup': ['Windows installer', 'Windows 10 / 11 · x64', 'Choose an installation folder and add Desktop and Start menu shortcuts.'],
     'windows-portable': ['Windows portable', 'Windows 10 / 11 · x64', 'No installation required. Run it directly from a folder or USB drive.'],
     android: ['Android app', 'Android 7.0 or later', 'Math tools work offline; only update checks use the network. Android may ask for install permission.'],
-    source: ['Project source · Release snapshot', 'Web + Windows + Android + HarmonyOS', 'Snapshot from the 2026-09-28 release. The main branch has newer changes. A signed HarmonyOS package is not available yet.'],
+    source: ['Project source · 2.0', 'Web + Windows + Android + HarmonyOS', 'Includes build scripts, math tests and the HarmonyOS project. Signing credentials are excluded.'],
   },
 });
 
-const RELEASE_DATE = '2026-09-28';
+const RELEASE_DATE = '2027-01-02';
 const CHUNK_BYTES = 16 * 1024 * 1024;
 
 const RELEASES: readonly Release[] = Object.freeze([
   {
     id: 'windows-setup',
-    fileName: 'CYB-Math-1.0.6-x64-Setup.exe',
+    fileName: 'CYB-Math-2.0.0-x64-Setup.exe',
     title: 'Windows 安装版',
-    version: '1.0.6',
+    version: '2.0.0',
     platform: 'Windows 10 / 11 · x64',
     description: '可选择安装目录，并创建桌面与开始菜单快捷方式。',
-    size: '113.5 MiB',
-    bytes: 119001305,
-    sha256: 'AA9093B3DAC4B1AF640B8983E6CB2BB15D9DB980865065617E6C534C6CA865D7',
+    size: '118.3 MiB',
+    bytes: 124043505,
+    sha256: 'CA2CDA71C898C4203955C79171DD1C5E664D19B6DF18C1BABBDAC10AAB47CE95',
     contentType: 'application/vnd.microsoft.portable-executable',
     tone: 'blue',
     badge: '推荐',
   },
   {
     id: 'windows-portable',
-    fileName: 'CYB-Math-1.0.6-x64-Portable.exe',
+    fileName: 'CYB-Math-2.0.0-x64-Portable.exe',
     title: 'Windows 便携版',
-    version: '1.0.6',
+    version: '2.0.0',
     platform: 'Windows 10 / 11 · x64',
     description: '无需安装，下载后直接运行，适合 U 盘或临时使用。',
-    size: '113.3 MiB',
-    bytes: 118790769,
-    sha256: '25334776BE5CF8B4AE59B92F555DB4C0BD19EA6FB2A6C8300CD02E2DF08B3E7D',
+    size: '118.1 MiB',
+    bytes: 123832975,
+    sha256: '96AEAF19DCF2B4BE4AD94F2063B5D207F06104C8CBAF54380EB57B5B17F2A66C',
     contentType: 'application/vnd.microsoft.portable-executable',
     tone: 'blue',
   },
   {
     id: 'android',
-    fileName: 'CYB-Math-Android-1.0.5.apk',
+    fileName: 'CYB-Math-Android-2.0.0.apk',
     title: 'Android 版',
-    version: '1.0.5',
+    version: '2.0.0',
     platform: 'Android 7.0 及以上',
     description: '数学计算离线可用；仅升级检查使用网络。首次安装需允许安装未知应用。',
-    size: '11.8 MiB',
-    bytes: 12340847,
-    sha256: '1B3ED850112F2328F2BDC93AAA79408DEB890226351C331FE51C2AF54E250E4A',
+    size: '17.5 MiB',
+    bytes: 18360031,
+    sha256: 'CCA226CBB1849F477DD3E6835D2FD24061E6C244109C433B4252527907430356',
     contentType: 'application/vnd.android.package-archive',
     tone: 'green',
   },
   {
     id: 'source',
-    fileName: 'CYB-Math-Source-2026-09-28.zip',
+    fileName: 'CYB-Math-Source-2027-01-02.zip',
     title: '项目源码',
-    version: '2026-09-28',
+    version: '2027-01-02',
     platform: '网页 + Windows + Android + 鸿蒙工程',
-    description: '包含 13 个工具站、个人主页和三端应用源码；鸿蒙正式签名包尚未提供。',
-    size: '93.8 MiB',
-    bytes: 98373245,
-    sha256: 'DFA47737D76C123E25E19C0B015662C0D67AE6C6B04D31FB75237699267A6858',
+    description: '包含主站、12 个工具站、个人主页和三端应用源码。鸿蒙签名包尚未提供。',
+    size: '0.0 MiB',
+    bytes: 0,
+    sha256: '0000000000000000000000000000000000000000000000000000000000000000',
     contentType: 'application/zip',
     tone: 'amber',
   },
@@ -487,6 +487,9 @@ export default {
         return withSecurityHeaders(new Response('Bad Request', { status: 400 }));
       }
       const release = BY_FILE.get(fileName);
+      if (!release && ['CYB-Math-1.0.6-x64-Setup.exe','CYB-Math-1.0.6-x64-Portable.exe','CYB-Math-Android-1.0.5.apk','CYB-Math-Source-2026-09-28.zip'].includes(fileName)) {
+        return Response.redirect('https://github.com/cyb430/cyb-math/releases/download/v2026.09.28/' + fileName, 302);
+      }
       if (!release) return withSecurityHeaders(new Response('Not Found', { status: 404 }));
       return fileResponse(request, env, release);
     }

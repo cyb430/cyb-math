@@ -1,0 +1,33 @@
+{
+  "date": "2027-01-02",
+  "releases": [
+    {
+      "id": "windows-setup",
+      "fileName": "CYB-Math-2.0.0-x64-Setup.exe",
+      "version": "2.0.0",
+      "bytes": 124043505,
+      "sha256": "CA2CDA71C898C4203955C79171DD1C5E664D19B6DF18C1BABBDAC10AAB47CE95"
+    },
+    {
+      "id": "windows-portable",
+      "fileName": "CYB-Math-2.0.0-x64-Portable.exe",
+      "version": "2.0.0",
+      "bytes": 123832975,
+      "sha256": "96AEAF19DCF2B4BE4AD94F2063B5D207F06104C8CBAF54380EB57B5B17F2A66C"
+    },
+    {
+      "id": "android",
+      "fileName": "CYB-Math-Android-2.0.0.apk",
+      "version": "2.0.0",
+      "bytes": 18360031,
+      "sha256": "CCA226CBB1849F477DD3E6835D2FD24061E6C244109C433B4252527907430356"
+    },
+    {
+      "id": "source",
+      "fileName": "CYB-Math-Source-2027-01-02.zip",
+      "version": "2027-01-02",
+      "bytes": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}

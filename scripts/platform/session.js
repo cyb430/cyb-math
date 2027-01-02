@@ -12,6 +12,14 @@
   function validate(raw) {
     if (typeof raw !== 'string' || raw.length > 12 * 1024 * 1024 || new Blob([raw]).size > 12 * 1024 * 1024) throw new Error('Invalid project size');
     var data = JSON.parse(raw);
+    if (data?.format === 'CYB-Math-Project' && data.version === 2) {
+      const active = data.active ?? 0;
+      if (!Array.isArray(data.pages) || !data.pages.length || data.pages.length > 100 ||
+          !Number.isInteger(active) || active < 0 || active >= data.pages.length ||
+          !data.pages.every(q => window.CYBStudio?.valid(q))) throw Error('Invalid project pages');
+      data.site = 'math-' + data.pages[active].site;
+      return data;
+    }
     if (!data || data.format !== 'CYB-Math-Project' || data.version !== 1 || !validSites.includes(data.site) || !Array.isArray(data.fields) || !Array.isArray(data.storage) || data.fields.length > 1000 || data.storage.length > 500) throw new Error('Invalid CYB Math project');
     if (typeof data.hash !== 'string' || data.hash.length > 2 * 1024 * 1024) throw new Error('Invalid project state');
     data.fields.forEach(function (field) {
@@ -23,6 +31,8 @@
     return data;
   }
   function snapshot() {
+    var studio = window.CYBStudio?.snapshot();
+    if (studio) { const text = JSON.stringify(studio); validate(text); return text; }
     window.dispatchEvent(new Event('cyb-save-draft'));
     if (document.documentElement.dataset.cybSite === 'math-geometry' && typeof savePageState === 'function') {
       savePageState();
@@ -37,6 +47,7 @@
   function stage(raw) {
     var data = validate(raw);
     if (data.site !== document.documentElement.dataset.cybSite) throw new Error('Open the matching tool first');
+    if (data.version === 2) return window.CYBStudio.restore(data);
     data.storage.forEach(function (pair) { if (belongs(pair[0], data.site)) localStorage.setItem(pair[0], pair[1]); });
     localStorage.setItem(key, raw);
     location.hash = data.hash;

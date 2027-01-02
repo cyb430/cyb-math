@@ -56,9 +56,11 @@ function attachNavigationPolicy(window, openExternal = (url) => shell.openExtern
 
   window.webContents.on('before-input-event', (event, input) => {
     if (input.type !== 'keyDown') return;
-    if (input.alt && input.key === 'ArrowLeft' && window.webContents.canGoBack()) {
+    if (input.alt && input.key === 'ArrowLeft') {
       event.preventDefault();
-      window.webContents.goBack();
+      window.webContents.executeJavaScript('window.CYBStudio?.back()').then(handled => {
+        if (!handled && !window.isDestroyed() && window.webContents.navigationHistory.canGoBack()) window.webContents.navigationHistory.goBack();
+      }).catch(() => {});
     } else if (input.alt && input.key === 'ArrowRight' && window.webContents.canGoForward()) {
       event.preventDefault();
       window.webContents.goForward();
@@ -66,7 +68,7 @@ function attachNavigationPolicy(window, openExternal = (url) => shell.openExtern
   });
 }
 
-function createWindow({ show = true, openExternal } = {}) {
+function createWindow({ show = true, openExternal, initialHost } = {}) {
   const statePath = path.join(app.getPath('userData'), 'window-state.json');
   let saved;
   try { saved = JSON.parse(fs.readFileSync(statePath, 'utf8')); } catch {}
@@ -107,10 +109,10 @@ function createWindow({ show = true, openExternal } = {}) {
     } catch {}
   });
   if (show) window.once('ready-to-show', () => window.show());
-  window.cybReady = window.loadURL(withLanguage('cyb-math://main/', window.cybLanguage)).then(async () => {
+  window.cybReady = window.loadURL(withLanguage('cyb-math://' + (initialHost || 'main') + '/', window.cybLanguage)).then(async () => {
     try {
       const raw = fs.readFileSync(path.join(app.getPath('userData'), 'last-project.json'), 'utf8');
-      await restoreProject(window, raw);
+      if (!initialHost || require('./routes.cjs').SITE_BY_APP_HOST[initialHost] === JSON.parse(raw).site) await restoreProject(window, raw);
     } catch (_) {}
     if (show && !window.isDestroyed()) void checkUpdates(window);
   }).catch(error => { if (!window.isDestroyed()) console.error('Offline window could not open:', error.message); });

@@ -9,10 +9,11 @@ import { TOOLS } from './Tools';
 
 export interface MathKey { label: string; value: string; }
 export interface EditorState { active: boolean; keys: MathKey[]; language: string; }
-export interface PageState { site: string; language: string; dark: boolean; }
+export interface PageState { site: string; language: string; dark: boolean; studio: boolean; }
 interface FilePayload { name: string; mime: string; base64: string; text: string; }
 interface NativeRequest { id: number; payload: FilePayload; }
-interface Project { format: string; version: number; site: string; fields: Object[]; storage: Object[]; hash: string; }
+interface StudioPage { site: string; mode: string; t: string; p: string; k: number; }
+interface Project { format: string; version: number; site: string; fields: Object[]; storage: Object[]; hash: string; pages: StudioPage[]; active?: number; }
 interface Asset { name: string; }
 interface Release { tag_name: string; draft: boolean; prerelease: boolean; assets: Asset[]; }
 export interface UpdateInfo { version: string; tag: string; }
@@ -58,6 +59,18 @@ export class NativeBridge {
   private project(raw: string): Project {
     if (raw.length > 12 * 1024 * 1024) throw new Error('Project exceeds 12 MB');
     const project = JSON.parse(raw) as Project;
+    if (project.format === 'CYB-Math-Project' && project.version === 2) {
+      const index: number = project.active ?? 0;
+      if (!Array.isArray(project.pages) || project.pages.length < 1 || project.pages.length > 100 ||
+        !Number.isInteger(index) || index < 0 || index >= project.pages.length) throw new Error('Invalid notebook');
+      for (const page of project.pages) {
+        if (!TOOLS.some(tool => tool.site === 'math-' + page.site) || typeof page.t !== 'string' ||
+          page.t.length > 80000 || typeof page.p !== 'string' || page.p.length > 4000 ||
+          typeof page.mode !== 'string' || !Number.isFinite(page.k)) throw new Error('Invalid page');
+      }
+      project.site = 'math-' + project.pages[index].site;
+      return project;
+    }
     if (project.format !== 'CYB-Math-Project' || project.version !== 1 || !TOOLS.some(tool => tool.site === project.site) || !Array.isArray(project.fields) || !Array.isArray(project.storage)) throw new Error('Invalid CYB Math project');
     return project;
   }
@@ -115,6 +128,12 @@ export class NativeBridge {
       this.project(text); this.respond(id, { raw: text });
     } catch (_) { this.respond(id, { error: 'Unable to open CYB Math project' }); }
   }
+  shareCalculation(text: string): void {
+    if (!this.context) return;
+    const data = new systemShare.SharedData({ utd: 'general.plain-text', content: text });
+    new systemShare.ShareController(data).show(this.context, { selectionMode: systemShare.SelectionMode.SINGLE })
+      .catch(() => this.notify('Unable to share'));
+  }
   share(raw: string): void {
     try {
       const request = JSON.parse(raw) as NativeRequest;
@@ -142,7 +161,7 @@ export class NativeBridge {
       if (!asset) { if (manual) this.notify(english ? 'No newer HarmonyOS release' : '暂无新版鸿蒙安装包'); return; }
       const version = asset.name.replace('CYB-Math-Harmony-', '').replace('.hap', '');
       const numbers = version.split('.').map(Number);
-      const newer = numbers[0] > 1 || numbers[0] === 1 && (numbers[1] > 0 || numbers[2] > 0);
+      const newer = numbers[0] > 2 || numbers[0] === 2 && (numbers[1] > 0 || numbers[2] > 0);
       if (!newer) { if (manual) this.notify(english ? 'You are up to date' : '已是最新版本'); return; }
       if (manual || this.get('ignoredVersion', '') !== version) this.updateFound({ version: version, tag: release.tag_name });
     } catch (_) { if (manual) this.notify(english ? 'Unable to check. Offline tools remain available.' : '无法检查更新，离线工具仍可使用。'); }

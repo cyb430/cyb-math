@@ -35,13 +35,13 @@
   var click = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function () { if (nativeDownload(this)) download(this).catch(fail); else click.call(this); };
   document.addEventListener('click', function (event) { var anchor = event.target.closest?.('a[download]'); if (anchor && nativeDownload(anchor)) { event.preventDefault(); event.stopImmediatePropagation(); download(anchor).catch(fail); } }, true);
-  function pageState() { window.CYBNative?.pageState(JSON.stringify({ site: document.documentElement.dataset.cybSite, language: document.documentElement.lang, dark: document.documentElement.dataset.theme === 'dark' || document.body.classList.contains('dark') })); }
+  function pageState() { window.CYBNative?.pageState(JSON.stringify({ site: document.documentElement.dataset.cybSite, language: document.documentElement.lang, studio: !!window.CYBStudio?.active(), dark: document.documentElement.dataset.theme === 'dark' || document.body.classList.contains('dark') })); }
   window.CYBHarmony = {
     result: function (id, response) { var task = callbacks.get(id); if (!task) return; callbacks.delete(id); if (response.error) task.reject(new Error(response.error)); else task.resolve(response); },
     saveProject: async function () { try { await save(new Blob([window.CYBSession.snapshot()], { type: 'application/json' }), 'CYB-Math.cybmath.json'); } catch (error) { fail(error); } },
     openProject: async function () { try { var response = await request('open', {}); if (response.canceled) return; window.CYBSession.validate(response.raw); window.CYBNative.handoff(response.raw); } catch (error) { fail(error); } },
     stage: function (raw) { try { window.CYBSession.stage(raw); } catch (error) { fail(error); } },
-    share: function () { var button = document.querySelector('#cyb-suite-share,#shareBtn,#btn-share,#fabShare'); if (button) button.click(); else navigator.share({ title: document.title, url: official() }).catch(fail); },
+    share: function () { var link = window.CYBStudio?.link(); if (link) return navigator.share({ title: 'CYB Math', url: link }).catch(fail); var button = document.querySelector('#cyb-suite-share,#shareBtn,#btn-share,#fabShare'); if (button) button.click(); else navigator.share({ title: document.title, url: official() }).catch(fail); },
     persist: function () { try { window.CYBNative.persist(window.CYBSession.snapshot()); } catch (_) {} },
     insert: function (value) { return window.CYBEditor.insert(value); },
     navigate: function (file, language) { if (!files[file]) return; window.CYBHarmony.persist(); location.href = file + '?lang=' + encodeURIComponent(language || document.documentElement.lang); }
@@ -67,6 +67,7 @@
     new MutationObserver(function (records) { records.forEach(function (record) { record.addedNodes.forEach(function (node) { if (node.nodeType === 1) rewrite(node); }); }); }).observe(document.body, { childList: true, subtree: true });
     window.addEventListener('cyb-editor-state', function (event) { window.CYBNative?.editorState(JSON.stringify(event.detail)); });
     new MutationObserver(pageState).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
+    window.addEventListener('cyb-studio-state', pageState);
     setTimeout(pageState, 200);
     setInterval(function () { window.CYBHarmony.persist(); }, 30000);
   });

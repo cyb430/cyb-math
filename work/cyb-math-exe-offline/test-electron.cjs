@@ -207,6 +207,23 @@ async function main() {
     assert.equal(fs.readFileSync(pdfFile).subarray(0, 5).toString(), '%PDF-');
     const project = JSON.parse(fs.readFileSync(savedProject, 'utf8')); project.storage = [['unrelated-token', 'no']];
     assert.throws(() => native.validateProject(JSON.stringify(project)));
+    const notebook = {format:'CYB-Math-Project',version:2,pages:[
+      {site:'linear',mode:'rref',t:'1 1 3;1 -1 1',p:'',k:1},
+      {site:'equation',mode:'scan',t:'x^2=4',p:'-3 3 0',k:1,note:'Test note'}
+    ],active:1};
+    assert.throws(() => native.validateProject(JSON.stringify({...notebook,active:2})));
+    await native.restoreProject(stateWindow, JSON.stringify(notebook));
+    await waitFor(stateWindow, "document.querySelector('#v-studio')?.shadowRoot?.querySelector('main pre')?.innerText.includes('≈ 2')");
+    assert.equal(new URL(stateWindow.webContents.getURL()).hostname, 'equation');
+    const v2 = JSON.parse(await native.snapshot(stateWindow));
+    assert.equal(v2.version,2);
+    assert.equal(v2.pages[v2.active].note,'Test note');
+    assert.equal(v2.pages.length,2);
+    assert.match(await stateWindow.webContents.executeJavaScript("CYBStudio.link()"), /^https:\/\/equation\.cyb-math\.cn\//);
+    await native.exportPDF(stateWindow);
+    assert.equal(fs.readFileSync(pdfFile).subarray(0,5).toString(),'%PDF-');
+    assert.equal(await stateWindow.webContents.executeJavaScript("CYBStudio.back()"),true);
+    await stateWindow.loadURL('cyb-math://linear/?lang=en');
     assert.equal(native.newer('1.0.10', '1.0.9'), true);
     assert.equal(native.newer('1.0.5', '1.1.0'), false);
     const messages = [];

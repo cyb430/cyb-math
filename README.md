@@ -4,7 +4,7 @@ CYB Math 的公开源码与发布报告版本库，整合早期独立页面、V1
 
 ## 当前版本
 
-**CYB Math Web 2.0** 覆盖 [主站](https://cyb-math.cn/) 和 12 个工具站，支持简体中文、繁體中文和 English。进入各工具顶栏的工作台，或从主站数学案例库选择公式。详见 [功能、数据与验收说明](docs/reports/WEB2.md)。下载中心现有应用及随附源码沿用独立的版本号和发布清单。
+**CYB Math 2.0** 覆盖 [主站](https://cyb-math.cn/)、12 个工具站及桌面和移动应用。应用的原生首页可直接做精确计算和统计，支持历史复用。各专业工具共用 Web 2.0 离线引擎，提供 71 个模式和 136 个案例。详见 [网页功能](docs/reports/WEB2.md) 和 [应用版本说明](docs/releases/2027-01-02.md)。
 
 - `sites/cyb-math`：主站 `https://cyb-math.cn/`
 - `sites/math-3d`：3D 绘图
@@ -46,23 +46,23 @@ git switch main
 
 ## 应用和下载
 
-- Windows 1.0.6（安装版、便携版）：`work/cyb-math-exe-offline/`
-- Android 1.0.5：`work/cyb-math-apk-offline/`
-- HarmonyOS NEXT 1.0.0 原生工程：`work/cyb-math-harmony/`。已编译未签名 HAP；无开发者证书及实体设备，不作为正式可安装包发布。
+- Windows 2.0.0（安装版、便携版）：`work/cyb-math-exe-offline/`
+- Android 2.0.0：`work/cyb-math-apk-offline/`
+- HarmonyOS NEXT 2.0.0 的 ArkTS 工程位于 `work/cyb-math-harmony/`，已编译未签名 HAP，待开发者签名与真机验收后开放安装。
 - 个人主页（home/about 两个域名）：`work/cyb-personal-home/`
 - 下载中心：`work/cyb-math-download/`
-- [本次安装包与源码](https://github.com/cyb430/cyb-math/releases/tag/v2026.09.28)
-- [原下载中心](https://download.cyb-math.cn/)，线上版本以页面标注为准。
+- [本次安装包与源码](https://github.com/cyb430/cyb-math/releases/tag/v2027.01.02)
+- [下载中心](https://download.cyb-math.cn/)
 - [百度网盘：2026-09-24 发行文件](https://pan.baidu.com/s/1HOlhpnb_63O-GX17Z-R_SQ?pwd=math)，提取码 `math`，本次未更新网盘。
-- 文件大小及 SHA-256：`docs/releases/2026-09-28.json`
-- 本次变更与验证范围：`docs/releases/2026-09-28.md`
+- [发布文件大小及 SHA-256](docs/releases/2027-01-02.json)
+- [本次变更与验证范围](docs/releases/2027-01-02.md)
 - 完整体验审查与改进报告：`docs/reports/UX_REVIEW_2026-09-27.md`
 
-本次新增直线/线性方程组最小二乘拟合、残差和 CSV 导出；补全收藏、搜索回车、草稿恢复、结果复制、数列 CSV、清空确认及 Android 系统文件保存。Windows 和移动端提供原生菜单/数学键盘、学习项目文件与升级提示；鸿蒙版采用 ArkTS/ArkUI 原生导航、输入键、文件与分享界面，数学引擎与网站共用离线源码。
+Windows 的 WPF 窗口支持置顶、检索和键盘操作。Android 使用独立 Activity，鸿蒙使用 ArkUI，宽屏可并排查看工具与计算面板。学习项目支持旧版格式和 2.0 多页笔记，系统文件操作和数学按键与工作台联动。
 
 ## 本地构建
 
-Windows：进入 `work/cyb-math-exe-offline`，运行 `npm ci`、`npm test`、`npm run build`。
+Windows 在 `work/cyb-math-exe-offline` 运行 `npm ci`、`npm test`、`npm run build`。打包会使用 Windows 自带的 64 位 .NET Framework 编译器构建原生窗口。开发时可先运行 `npm run build:native` 再运行 `npm start`。
 
 Android：进入 `work/cyb-math-apk-offline`，运行 `npm ci`、`npm test`。准备 Android SDK 和 Java 后运行构建脚本。正式签名须自行准备私钥；仓库不含原发行版的签名材料。
 

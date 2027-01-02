@@ -1,6 +1,6 @@
 # CYB Math Web 2.0
 
-[打开主站](https://cyb-math.cn/) · [下载中心](https://download.cyb-math.cn/) · [现有应用发布记录](../releases/2026-09-28.md)
+[打开主站](https://cyb-math.cn/) · [下载中心](https://download.cyb-math.cn/) · [后续应用 2.0 发布记录](../releases/2027-01-02.md)
 
 ## 从一道题开始
 
