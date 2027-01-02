@@ -75,7 +75,16 @@ if (!selected.length || selected.includes('aux')) {
       for (const lang of ['zh-Hans', 'zh-Hant', 'en']) {
         const html = await read('https://' + host + '.cyb-math.cn/?lang=' + lang)
         closed(html)
-        if (host === 'download') assert.ok(html.includes('HarmonyOS'))
+        if (host === 'download') {
+          const status = { 'zh-Hans': '尚未开放安装', 'zh-Hant': '尚未開放安裝', en: 'Not yet installable' }[lang]
+          assert.ok(html.includes('data-cyb-harmony-progress') && html.includes(status), 'Harmony status ' + lang)
+          assert.ok(html.includes('github.com/cyb430/cyb-math/tree/main/work/cyb-math-harmony'))
+          assert.ok(!html.includes('href="/files/CYB-Math-Harmony'), 'Unsigned download')
+          for (const artifact of artifacts) {
+            assert.ok(html.includes('href="/files/' + artifact.fileName + '"'), artifact.id + ' link')
+            assert.ok(html.includes(artifact.sha256), artifact.id + ' digest')
+          }
+        }
       }
       return '3 languages'
     })
